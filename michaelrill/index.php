@@ -9,6 +9,7 @@ get_header();
 ?>
 
 <main id="primary" class="site-main">
+	<h1 class="screen-reader-text"><?php esc_html_e( 'Latest posts', 'michaelrill' ); ?></h1>
 	<?php if ( have_posts() ) : ?>
 		<div class="posts-list">
 			<?php
