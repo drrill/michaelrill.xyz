@@ -4,33 +4,41 @@
  * @package MichaelRill
  */
 ( function() {
-	const nav = document.getElementById( 'site-navigation' );
-	if ( ! nav ) {
+	const header = document.querySelector( '.site-header' );
+	const button = header && header.querySelector( '.menu-toggle' );
+	const menu = document.getElementById( 'site-menu' );
+	if ( ! button || ! menu ) {
 		return;
 	}
 
-	const button = nav.querySelector( '.menu-toggle' );
-	if ( ! button ) {
-		return;
-	}
-
-	const menu = nav.querySelector( 'ul' );
-	if ( ! menu ) {
-		button.style.display = 'none';
-		return;
+	function setOpen( open ) {
+		header.classList.toggle( 'menu-open', open );
+		button.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
 	}
 
 	button.addEventListener( 'click', function() {
-		nav.classList.toggle( 'toggled' );
-		const expanded = nav.classList.contains( 'toggled' );
-		button.setAttribute( 'aria-expanded', expanded );
+		setOpen( ! header.classList.contains( 'menu-open' ) );
 	} );
 
-	// Close menu when clicking outside.
+	// Escape closes the menu and returns focus to its button.
+	document.addEventListener( 'keydown', function( event ) {
+		if ( 'Escape' === event.key && header.classList.contains( 'menu-open' ) ) {
+			setOpen( false );
+			button.focus();
+		}
+	} );
+
+	// A tap or click outside the header closes it.
 	document.addEventListener( 'click', function( event ) {
-		if ( ! nav.contains( event.target ) && nav.classList.contains( 'toggled' ) ) {
-			nav.classList.remove( 'toggled' );
-			button.setAttribute( 'aria-expanded', 'false' );
+		if ( header.classList.contains( 'menu-open' ) && ! header.contains( event.target ) ) {
+			setOpen( false );
+		}
+	} );
+
+	// Growing past the breakpoint shows the desktop row, so drop the open state.
+	window.matchMedia( '(min-width: 901px)' ).addEventListener( 'change', function( event ) {
+		if ( event.matches ) {
+			setOpen( false );
 		}
 	} );
 } )();
