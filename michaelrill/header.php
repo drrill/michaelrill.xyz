@@ -45,35 +45,42 @@
 			</div>
 
 			<div class="header-right">
-				<?php get_search_form( array( 'aria_label' => __( 'Site', 'michaelrill' ) ) ); ?>
+				<button type="button" class="menu-toggle" aria-controls="site-menu" aria-expanded="false" aria-label="<?php esc_attr_e( 'Menu', 'michaelrill' ); ?>">
+					<svg class="icon-open" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+						<path d="M4 7.5h16v1.5H4z"></path>
+						<path d="M4 15h16v1.5H4z"></path>
+					</svg>
+					<svg class="icon-close" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+						<path d="M6.4 5.3 12 10.9l5.6-5.6 1.1 1.1-5.6 5.6 5.6 5.6-1.1 1.1-5.6-5.6-5.6 5.6-1.1-1.1 5.6-5.6-5.6-5.6z"></path>
+					</svg>
+				</button>
 
-				<nav id="site-navigation" class="main-navigation" aria-label="<?php esc_attr_e( 'Main Menu', 'michaelrill' ); ?>">
-					<button class="menu-toggle" aria-controls="primary-menu" aria-expanded="false" aria-label="<?php esc_attr_e( 'Open menu', 'michaelrill' ); ?>">
-						<svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-							<path d="M4 7.5h16v1.5H4z"></path>
-							<path d="M4 15h16v1.5H4z"></path>
-						</svg>
-					</button>
-					<?php
-					if ( has_nav_menu( 'primary' ) ) {
-						wp_nav_menu( array(
-							'theme_location' => 'primary',
-							'menu_id'        => 'primary-menu',
-							'fallback_cb'    => false,
-						) );
-					} else {
-						// Fallback navigation when no menu is assigned in WP admin.
-						?>
-						<ul id="primary-menu" class="menu">
-							<li><a href="<?php echo esc_url( home_url( '/type/aside/' ) ); ?>">Asides</a></li>
-							<li><a href="<?php echo esc_url( home_url( '/archive/' ) ); ?>">Archive</a></li>
-							<li><a href="<?php echo esc_url( home_url( '/about/' ) ); ?>">About</a></li>
-							<li><a href="<?php echo esc_url( home_url( '/now/' ) ); ?>">Now</a></li>
-						</ul>
+				<?php // Search and links share one container: a row on desktop, the menu panel on small screens. ?>
+				<div id="site-menu" class="site-menu">
+					<?php get_search_form( array( 'aria_label' => __( 'Site', 'michaelrill' ) ) ); ?>
+
+					<nav id="site-navigation" class="main-navigation" aria-label="<?php esc_attr_e( 'Main Menu', 'michaelrill' ); ?>">
 						<?php
-					}
-					?>
-				</nav>
+						if ( has_nav_menu( 'primary' ) ) {
+							wp_nav_menu( array(
+								'theme_location' => 'primary',
+								'menu_id'        => 'primary-menu',
+								'fallback_cb'    => false,
+							) );
+						} else {
+							// Fallback navigation when no menu is assigned in WP admin.
+							?>
+							<ul id="primary-menu" class="menu">
+								<li><a href="<?php echo esc_url( home_url( '/type/aside/' ) ); ?>">Asides</a></li>
+								<li><a href="<?php echo esc_url( home_url( '/archive/' ) ); ?>">Archive</a></li>
+								<li><a href="<?php echo esc_url( home_url( '/about/' ) ); ?>">About</a></li>
+								<li><a href="<?php echo esc_url( home_url( '/now/' ) ); ?>">Now</a></li>
+							</ul>
+							<?php
+						}
+						?>
+					</nav>
+				</div>
 				<button type="button" class="theme-toggle" aria-pressed="false" aria-label="<?php esc_attr_e( 'Dark mode', 'michaelrill' ); ?>" title="<?php esc_attr_e( 'Dark mode', 'michaelrill' ); ?>">
 					<span class="icon-moon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M21.752 15.002A9.718 9.718 0 0 1 18 15.75 9.75 9.75 0 0 1 8.25 6c0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25 9.75 9.75 0 0 0 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/></svg></span>
 					<span class="icon-sun"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></span>
