@@ -15,5 +15,5 @@
 		<p><?php esc_html_e( 'No content has been published yet.', 'michaelrill' ); ?></p>
 	<?php endif; ?>
 
-	<?php get_search_form(); ?>
+	<?php get_search_form( array( 'aria_label' => __( 'Try again', 'michaelrill' ) ) ); ?>
 </div>

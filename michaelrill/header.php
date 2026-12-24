@@ -45,7 +45,7 @@
 			</div>
 
 			<div class="header-right">
-				<?php get_search_form(); ?>
+				<?php get_search_form( array( 'aria_label' => __( 'Site', 'michaelrill' ) ) ); ?>
 
 				<nav id="site-navigation" class="main-navigation" aria-label="<?php esc_attr_e( 'Main Menu', 'michaelrill' ); ?>">
 					<button class="menu-toggle" aria-controls="primary-menu" aria-expanded="false" aria-label="<?php esc_attr_e( 'Open menu', 'michaelrill' ); ?>">
@@ -74,7 +74,7 @@
 					}
 					?>
 				</nav>
-				<button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+				<button type="button" class="theme-toggle" aria-pressed="false" aria-label="<?php esc_attr_e( 'Dark mode', 'michaelrill' ); ?>" title="<?php esc_attr_e( 'Dark mode', 'michaelrill' ); ?>">
 					<span class="icon-moon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M21.752 15.002A9.718 9.718 0 0 1 18 15.75 9.75 9.75 0 0 1 8.25 6c0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25 9.75 9.75 0 0 0 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/></svg></span>
 					<span class="icon-sun"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></span>
 				</button>

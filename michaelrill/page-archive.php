@@ -90,15 +90,15 @@ foreach ( $all_categories as $slug => $name ) {
   -webkit-appearance: none;
   flex-shrink: 0;
 }
-.archive-dynamic__filter-pill:hover { border-color: var(--color-accent, #e91e63); color: var(--color-accent, #e91e63); }
-.archive-dynamic__filter-pill.active { background: var(--color-accent, #e91e63); color: #fff; border-color: var(--color-accent, #e91e63); }
+.archive-dynamic__filter-pill:hover { border-color: var(--color-accent, #e91e63); color: var(--color-accent-text, #d21b59); }
+.archive-dynamic__filter-pill.active { background: var(--color-accent-text, #d21b59); color: var(--color-button-text, #fff); border-color: var(--color-accent-text, #d21b59); }
 .archive-dynamic__list { border-top: 1px solid var(--color-post-border, #e5e5e5); margin-top: 1.5rem; }
 .archive-dynamic__row { display: flex; align-items: baseline; border-bottom: 1px solid var(--color-post-border, #e5e5e5); padding: 0.45rem 0; }
 .archive-dynamic__row.hidden { display: none; }
-.archive-dynamic__year { flex-shrink: 0; width: 4.5rem; font-weight: 700; color: var(--color-accent, #e91e63); font-size: 1rem; }
+.archive-dynamic__year { flex-shrink: 0; width: 4.5rem; font-weight: 700; color: var(--color-accent-text, #d21b59); font-size: 1rem; }
 .archive-dynamic__title-link,
 .archive-dynamic__title-link:visited { flex: 1; min-width: 0; color: var(--color-heading, #191919) !important; text-decoration: none !important; box-shadow: none !important; border: none !important; margin-right: 1.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1rem; }
-.archive-dynamic__title-link:hover { color: var(--color-accent-hover, #E94795) !important; background: none !important; }
+.archive-dynamic__title-link:hover { color: var(--color-accent-text, #d21b59) !important; background: none !important; }
 .archive-dynamic__date { flex-shrink: 0; font-size: 0.875rem; color: var(--color-muted, #5F5F5F); white-space: nowrap; }
 
 @media (max-width: 782px) {
@@ -115,15 +115,16 @@ foreach ( $all_categories as $slug => $name ) {
 
 			<?php if ( ! empty( $all_categories ) ) : ?>
 				<div class="archive-dynamic__filters" role="group" aria-label="Filter posts by category">
-					<button class="archive-dynamic__filter-pill active" data-category="all">
+					<button type="button" class="archive-dynamic__filter-pill active" aria-pressed="true" data-category="all">
 						All
 					</button>
 					<?php foreach ( $all_categories as $slug => $name ) : ?>
-						<button class="archive-dynamic__filter-pill" data-category="<?php echo esc_attr( $slug ); ?>">
+						<button type="button" class="archive-dynamic__filter-pill" aria-pressed="false" data-category="<?php echo esc_attr( $slug ); ?>">
 							<?php echo esc_html( $name ); ?>
 						</button>
 					<?php endforeach; ?>
 				</div>
+				<p class="screen-reader-text" id="archive-dynamic-status" aria-live="polite"></p>
 			<?php endif; ?>
 		</header>
 
@@ -152,6 +153,7 @@ document.addEventListener( 'DOMContentLoaded', function() {
 	var filterButtons = document.querySelectorAll( '.archive-dynamic__filter-pill' );
 	var rows = document.querySelectorAll( '.archive-dynamic__row' );
 	var subtitle = document.querySelector( '.archive-dynamic__subtitle' );
+	var status = document.getElementById( 'archive-dynamic-status' );
 
 	function updateYearLabels() {
 		var seen = {};
@@ -177,8 +179,9 @@ document.addEventListener( 'DOMContentLoaded', function() {
 		button.addEventListener( 'click', function() {
 			var selectedCategory = this.getAttribute( 'data-category' );
 
-			filterButtons.forEach( function( btn ) { btn.classList.remove( 'active' ); } );
+			filterButtons.forEach( function( btn ) { btn.classList.remove( 'active' ); btn.setAttribute( 'aria-pressed', 'false' ); } );
 			this.classList.add( 'active' );
+			this.setAttribute( 'aria-pressed', 'true' );
 
 			rows.forEach( function( row ) {
 				if ( selectedCategory === 'all' ) {
@@ -198,6 +201,9 @@ document.addEventListener( 'DOMContentLoaded', function() {
 			if ( categoryMeta[ selectedCategory ] ) {
 				subtitle.textContent = categoryMeta[ selectedCategory ].subtitle;
 			}
+
+			var shown = document.querySelectorAll( '.archive-dynamic__row:not(.hidden)' ).length;
+			status.textContent = shown + ( 1 === shown ? ' post' : ' posts' ) + ( 'all' === selectedCategory ? '' : ' in ' + this.textContent.trim() ) + '.';
 		} );
 	} );
 } );
